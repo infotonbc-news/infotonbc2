@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -175,6 +174,13 @@ html.age-pending .age-gate{display:flex}
 .c-actions{display:flex;gap:10px;flex-wrap:wrap}
 .c-actions .btn{flex:1 1 160px;margin:0;background:rgba(199,125,255,.14);border-color:rgba(212,175,55,.55);color:#fff}
  
+.btn-holo{background:linear-gradient(135deg,rgba(196,245,224,.18),rgba(199,125,255,.22));border-color:rgba(196,245,224,.6);color:#fff;font-weight:500}
+.panel.holo{position:relative;border-color:rgba(196,245,224,.55);background:linear-gradient(160deg,rgba(16,26,22,.9),rgba(30,16,48,.88));box-shadow:0 0 40px rgba(196,245,224,.18),0 0 90px rgba(199,125,255,.22),inset 0 0 40px rgba(196,245,224,.05)}
+.panel.holo::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(196,245,224,.035) 0 1px,transparent 1px 4px);animation:holo 6s linear infinite}
+@keyframes holo{to{background-position:0 40px}}
+.yt-box{width:100%;max-width:360px;aspect-ratio:9/16;margin:14px auto 0;border-radius:16px;overflow:hidden;border:1px solid rgba(212,175,55,.4);background:#000;box-shadow:0 0 30px rgba(199,125,255,.2)}
+.yt-box[hidden]{display:none}
+.yt-box iframe{width:100%;height:100%;border:0;display:block}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.ticker{overflow-x:auto}}
 </style>
 </head>
@@ -210,7 +216,7 @@ html.age-pending .age-gate{display:flex}
     </header>
     <div class="hero-actions">
       <button type="button" class="btn btn-primary" data-open-gamez data-i18n="gz_btn">🎮 Chillaz-GameZ</button>
-      <a class="btn" href="https://infotonbc-news.github.io/infotonbc2/unitycard.html" data-i18n="unity_btn">Unitycard aktivieren</a>
+      <button type="button" class="btn btn-holo" data-open-g2k><span aria-hidden="true">📖</span>&nbsp;<span data-i18n="g2k_btn">Good2Know</span></button>
     </div>
  
     <div class="inner">
@@ -229,9 +235,11 @@ html.age-pending .age-gate{display:flex}
       </section>
  
       <section class="block">
-        <h2 data-i18n="unity_title">Unitycard Club</h2>
-        <div class="joke" id="joke" aria-live="off">„Chillaz, hast du heute schon dein Gehirn gegossen?“</div>
-        <a href="https://infotonbc-news.github.io/infotonbc2/unitycard.html" class="btn" data-i18n="unity_btn">Unitycard aktivieren</a>
+        <h2 data-i18n="vid_title">🎬 NBC Shorts</h2>
+        <p class="gfm-note" id="ytNote" data-i18n="vid_note">Zum Abspielen laden wir die Shorts von YouTube (youtube-nocookie.com). Dabei werden Daten (z. B. deine IP-Adresse) an Google übertragen.</p>
+        <button type="button" class="btn btn-primary" id="ytLoad" data-i18n="vid_load">▶ Shorts abspielen</button>
+        <div class="yt-box" id="ytBox" hidden></div>
+        <p class="newtab" style="display:block"><a href="https://www.youtube.com/@infotonbc/shorts" target="_blank" rel="noopener" data-i18n="vid_tab">Auf YouTube öffnen ↗</a></p>
       </section>
  
       <section class="block">
@@ -331,6 +339,14 @@ html.age-pending .age-gate{display:flex}
   </div>
 </div>
  
+<div id="g2kModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="g2kTitle">
+  <div class="panel holo">
+    <div class="head"><h2 id="g2kTitle">📖 Good2Know</h2><button class="x" type="button" data-close="g2kModal" aria-label="Schließen">×</button></div>
+    <iframe class="frame" id="g2kFrame" title="Good2Know" allow="fullscreen" style="display:block"></iframe>
+    <p class="newtab" style="display:block"><a href="good2know.html" target="_blank" rel="noopener" data-i18n="g2k_tab">In neuem Tab öffnen ↗</a></p>
+  </div>
+</div>
+
 <div id="gamezModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="gzTitle">
   <div class="panel">
     <div class="head">
@@ -366,7 +382,7 @@ m2:"<strong>Community over Algorithm:</strong> Real connections. No like-hunting
 m3:"<strong>Art vs Prejudice:</strong> We paint, code and build so grandma gets why you chill. Playful, visual, with a wink. Break down bias, build up vibes.",
 m4:"<strong>100% voluntary:</strong> No investors, no paywall. If you support, it goes straight to servers, artworks and next seeds. Word of honor.",
 manifesto_footer:"📍 Full program at our homebase: <a href=\"https://infotonbc-news.github.io/infotonbc2/\">infotonbc-news.github.io</a> <em>(18+ only)</em>",
-unity_title:"Unitycard Club",unity_btn:"Activate Unitycard",
+g2k_btn:"Good2Know",g2k_tab:"Open in new tab ↗",vid_title:"🎬 NBC Shorts",vid_note:"To play them, we load the Shorts from YouTube (youtube-nocookie.com). This transfers data (e.g. your IP address) to Google.",vid_load:"▶ Play Shorts",vid_tab:"Open on YouTube ↗",
 gz_btn:"🎮 Chillaz-GameZ",gz_title:"Chillaz-GameZ",gz_t:"Open the game room",gz_s:"Small games for in between – right here in a window.",gz_back:"← Back",
 drops_title:"Sanctum Drops",drops_sub:"Handpicked relics from the neo-jungle.",gfm_title:"Chillaz Angel",gfm_sub:"Our campaign on GoFundMe.",gfm_btn:"View",gfm_note:"To show it, we load the campaign from GoFundMe. This transfers data (e.g. your IP address) to GoFundMe.",gfm_load:"Load campaign",gfm_tab:"Open on GoFundMe ↗",
 feed_title:"Feed Da Chillaz",feed_sub:"The chilla needs more than air.",feed_btn:"Support",
@@ -389,7 +405,7 @@ m2:"<strong>Comunidad antes que algoritmo:</strong> Conexiones reales. Sin caza 
 m3:"<strong>Arte contra prejuicios:</strong> Dibujamos, programamos y construimos para que la abuela entienda por qué te relajas. Juguetón, visual, con un guiño. Menos prejuicios, más buen rollo.",
 m4:"<strong>100 % voluntario:</strong> Sin inversores, sin muro de pago. Tu apoyo va directo a servidores, arte y las próximas semillas. Palabra de honor.",
 manifesto_footer:"📍 El programa completo, en nuestra base: <a href=\"https://infotonbc-news.github.io/infotonbc2/\">infotonbc-news.github.io</a> <em>(solo 18+)</em>",
-unity_title:"Club Unitycard",unity_btn:"Activar Unitycard",
+g2k_btn:"Good2Know",g2k_tab:"Abrir en una pestaña nueva ↗",vid_title:"🎬 NBC Shorts",vid_note:"Para reproducirlos, cargamos los Shorts desde YouTube (youtube-nocookie.com). Esto transmite datos (p. ej., tu dirección IP) a Google.",vid_load:"▶ Reproducir Shorts",vid_tab:"Abrir en YouTube ↗",
 gz_btn:"🎮 Chillaz-GameZ",gz_title:"Chillaz-GameZ",gz_t:"Abrir la sala de juegos",gz_s:"Pequeños juegos para el rato libre – aquí mismo, en una ventana.",gz_back:"← Volver",
 drops_title:"Sanctum Drops",drops_sub:"Reliquias elegidas a mano del neo-jungle.",
 gfm_title:"Chillaz Angel",gfm_sub:"Nuestra campaña en GoFundMe.",gfm_btn:"Ver",gfm_note:"Para mostrarla, cargamos la campaña desde GoFundMe. Esto transmite datos (p. ej., tu dirección IP) a GoFundMe.",gfm_load:"Cargar campaña",gfm_tab:"Abrir en GoFundMe ↗",
@@ -413,7 +429,7 @@ m2:"<strong>La communauté avant l’algorithme :</strong> De vraies connexions.
 m3:"<strong>L’art contre les préjugés :</strong> On dessine, on code et on construit pour que mamie comprenne pourquoi tu chill. Ludique, visuel, avec un clin d’œil. Moins de préjugés, plus de good vibes.",
 m4:"<strong>100 % bénévole :</strong> Pas d’investisseurs, pas de paywall. Ton soutien va direct aux serveurs, aux visuels et aux prochaines graines. Parole d’honneur.",
 manifesto_footer:"📍 Le programme complet est sur notre base : <a href=\"https://infotonbc-news.github.io/infotonbc2/\">infotonbc-news.github.io</a> <em>(18+ uniquement)</em>",
-unity_title:"Club Unitycard",unity_btn:"Activer la Unitycard",
+g2k_btn:"Good2Know",g2k_tab:"Ouvrir dans un nouvel onglet ↗",vid_title:"🎬 NBC Shorts",vid_note:"Pour les lire, nous chargeons les Shorts depuis YouTube (youtube-nocookie.com). Des données (p. ex. ton adresse IP) sont alors transmises à Google.",vid_load:"▶ Lire les Shorts",vid_tab:"Ouvrir sur YouTube ↗",
 gz_btn:"🎮 Chillaz-GameZ",gz_title:"Chillaz-GameZ",gz_t:"Ouvrir la salle de jeux",gz_s:"De petits jeux pour passer le temps – ici, dans une fenêtre.",gz_back:"← Retour",
 drops_title:"Sanctum Drops",drops_sub:"Des reliques triées sur le volet, venues du néo-jungle.",
 gfm_title:"Chillaz Angel",gfm_sub:"Notre campagne sur GoFundMe.",gfm_btn:"Voir",gfm_note:"Pour l’afficher, nous chargeons la campagne depuis GoFundMe. Des données (p. ex. ton adresse IP) sont alors transmises à GoFundMe.",gfm_load:"Charger la campagne",gfm_tab:"Ouvrir sur GoFundMe ↗",
@@ -437,7 +453,7 @@ m2:"<strong>Społeczność zamiast algorytmu:</strong> Prawdziwe połączenia. B
 m3:"<strong>Sztuka przeciw uprzedzeniom:</strong> Malujemy, kodujemy i budujemy, żeby babcia zrozumiała, czemu się chillujesz. Zabawnie, wizualnie, z przymrużeniem oka. Mniej uprzedzeń, więcej vibe’u.",
 m4:"<strong>100% dobrowolnie:</strong> Bez inwestorów, bez paywalla. Twoje wsparcie trafia prosto w serwery, grafiki i kolejne nasiona. Słowo honoru.",
 manifesto_footer:"📍 Pełny program znajdziesz w naszej bazie: <a href=\"https://infotonbc-news.github.io/infotonbc2/\">infotonbc-news.github.io</a> <em>(tylko 18+)</em>",
-unity_title:"Klub Unitycard",unity_btn:"Aktywuj Unitycard",
+g2k_btn:"Good2Know",g2k_tab:"Otwórz w nowej karcie ↗",vid_title:"🎬 NBC Shorts",vid_note:"Aby je odtworzyć, ładujemy Shorty z YouTube (youtube-nocookie.com). Przekazuje to dane (np. Twój adres IP) do Google.",vid_load:"▶ Odtwórz Shorty",vid_tab:"Otwórz na YouTube ↗",
 gz_btn:"🎮 Chillaz-GameZ",gz_title:"Chillaz-GameZ",gz_t:"Otwórz salę gier",gz_s:"Małe gry na przerwę – tutaj, w okienku.",gz_back:"← Wróć",
 drops_title:"Sanctum Drops",drops_sub:"Ręcznie wybrane relikty z neo-dżungli.",
 gfm_title:"Chillaz Angel",gfm_sub:"Nasza zbiórka na GoFundMe.",gfm_btn:"Zobacz",gfm_note:"Aby ją wyświetlić, ładujemy zbiórkę z GoFundMe. Przekazuje to dane (np. Twój adres IP) do GoFundMe.",gfm_load:"Załaduj zbiórkę",gfm_tab:"Otwórz na GoFundMe ↗",
@@ -453,12 +469,6 @@ age_title:"Masz 18 lat lub więcej?",age_text:"Ta strona dotyczy tematów związ
 c_title:"Cookies i śledzenie",c_yes:"Akceptuj",c_no:"Odrzuć",
 c_text:"Chcielibyśmy używać Meta Pixel (Meta Platforms Ireland / USA) do pomiaru zasięgu. Działa tylko za Twoją zgodą, którą możesz w każdej chwili cofnąć w stopce. Więcej w <a href=\"datenschutz.html\">polityce prywatności</a>."}
 };
-const JOKES={
-de:["„Chillaz, hast du heute schon dein Gehirn gegossen?“","„CanG ist da – Panik ist out.“","„Kein Stress, nur Terpene.“"],
-en:["“Yo, watered your brain today?”","“CanG is here – panic is out.”","“No stress, just terpenes.”"],
-es:["“Yo, ¿ya regaste tu cerebro hoy?”","“La CanG ya está aquí – el pánico, fuera.”","“Sin estrés, solo terpenos.”"],
-fr:["« Yo, t’as arrosé ton cerveau aujourd’hui ? »","« La CanG est là – la panique, dehors. »","« Zéro stress, que des terpènes. »"],
-pl:["„Yo, podlałeś dziś mózg?”","„CanG już jest – panika out.”","„Bez stresu, tylko terpeny.”"]};
 const GAMES=[
  { title:'CanG-Quiz', desc:'Wie gut kennst du das Gesetz?', icon:'🧠', url:'https://infotonbc-news.github.io/infotonbc2/NaturalBornChillazCanGQuiz.html' },
  { title:'WeeCatcheD', desc:'Jetzt spielen', svg:'<svg viewBox="0 0 80 80" width="64" height="64" fill="none" stroke="#C4F5E0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Mann mit Kescher"><circle cx="28" cy="17" r="7"/><path d="M28 24v22M28 46l-9 18M28 46l9 18M28 31l16-5"/><path d="M36 46l26-31" stroke="#D4AF37"/><ellipse cx="66" cy="12" rx="10" ry="6" transform="rotate(-50 66 12)" stroke="#D4AF37"/><path d="M60 6l12 12M64 4l10 12M58 10l12 12" stroke="#D4AF37" stroke-width="1.5" opacity=".7"/></svg>', url:'https://infotonbc-news.github.io/infotonbc2/chillaz-weecatched.html' },
@@ -471,7 +481,6 @@ const $=id=>document.getElementById(id);
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const DE={};document.querySelectorAll('[data-i18n]').forEach(el=>DE[el.dataset.i18n]=el.innerHTML);
-let jokes=JOKES.de,jIdx=0;
  
 function setLang(l){
   const t=T[l]||{};
@@ -479,12 +488,10 @@ function setLang(l){
   document.documentElement.lang=l;document.documentElement.dir='ltr';
   set('nbc_lang',l);
   document.querySelectorAll('.lang-flags button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
-  jokes=JOKES[l]||JOKES.de;jIdx=0;$('joke').textContent=jokes[0];
 }
 document.querySelectorAll('.lang-flags button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 const pref=get('nbc_lang')||[...(navigator.languages||[navigator.language||'de'])].map(x=>x.slice(0,2).toLowerCase()).find(x=>T[x])||'de';
 setLang(T[pref]?pref:'de');
-setInterval(()=>{const j=$('joke');jIdx=(jIdx+1)%jokes.length;j.style.animation='none';void j.offsetWidth;j.textContent=jokes[jIdx];j.style.animation=''},4500);
  
 /* Supporter-Laufband nahtlos duplizieren */
 const tk=$('ticker');const clone=tk.cloneNode(true);
@@ -506,7 +513,7 @@ document.addEventListener('auxclick',e=>{if(e.button===1)trackClick(e)});
 /* ===== Modals ===== */
 let lastFocus=null;
 function openModal(id){lastFocus=document.activeElement;$(id).classList.add('active');document.body.classList.add('no-scroll');const x=$(id).querySelector('.x');if(x)x.focus()}
-function closeModal(id){$(id).classList.remove('active');document.body.classList.remove('no-scroll');if(id==='gamezModal')$('gzFrame').src='about:blank';if(lastFocus)lastFocus.focus()}
+function closeModal(id){$(id).classList.remove('active');document.body.classList.remove('no-scroll');if(id==='gamezModal')$('gzFrame').src='about:blank';if(id==='g2kModal')$('g2kFrame').src='about:blank';if(lastFocus)lastFocus.focus()}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.active').forEach(m=>closeModal(m.id))});
@@ -518,6 +525,19 @@ $('gfmLoad').onclick=()=>{
   $('gfmLoad').style.display='none';$('gfmNote').style.display='none';
 };
  
+/* ===== Good2Know ===== */
+document.querySelectorAll('[data-open-g2k]').forEach(b=>b.onclick=()=>{$('g2kFrame').src='good2know.html';openModal('g2kModal')});
+
+/* ===== YouTube Shorts (erst nach Klick laden) ===== */
+const YT_SHORTS_PLAYLIST='UUSHnZzseM97UI5yjr1d1nHlrA'; /* alle Shorts von @infotonbc */
+$('ytLoad').onclick=()=>{
+  const f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/videoseries?list='+YT_SHORTS_PLAYLIST+'&autoplay=1&loop=1&rel=0&playsinline=1';
+  f.title='NBC Shorts';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+  $('ytBox').appendChild(f);$('ytBox').hidden=false;
+  $('ytLoad').style.display='none';$('ytNote').style.display='none';
+};
+
 /* ===== GameZ ===== */
 const grid=$('gzGrid'),frame=$('gzFrame'),back=$('gzBack');
 function gzList(){
@@ -555,4 +575,3 @@ if(get('nbc_age')==='1'){document.documentElement.classList.remove('age-pending'
 </script>
 </body>
 </html>
- 
