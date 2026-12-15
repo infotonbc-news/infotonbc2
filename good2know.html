@@ -55,6 +55,8 @@ svg{display:block;width:100%;height:auto}
 .tool-btn.active:hover{transform:translateY(-2px);box-shadow:0 0 28px rgba(199,125,255,.38)}
 .insta-badge{flex:0 0 46px;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#F58529,#DD2A7B 48%,#8134AF);box-shadow:0 4px 14px rgba(221,42,123,.35)}
 .insta-badge svg{width:26px;height:26px}
+.list-badge{flex:0 0 46px;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#C4F5E0,#3fae6f 55%,#D4AF37);box-shadow:0 4px 14px rgba(63,174,111,.35)}
+.list-badge svg{width:26px;height:26px}
 .tool-btn .arrow{margin-left:auto;font-size:1.15rem;color:var(--mint);flex:0 0 auto}
 .badge-new{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:var(--mint);color:#0a1612;font-size:.68rem;font-weight:800;letter-spacing:.6px;vertical-align:middle}
 .tool-btn.locked{background:rgba(255,255,255,.03);border:1px dashed rgba(185,204,192,.45);color:var(--sage);cursor:not-allowed}
@@ -154,16 +156,18 @@ svg{display:block;width:100%;height:auto}
       <span class="arrow" aria-hidden="true">↗</span>
     </a>
 
-    <!-- 02 / LEER – wartet auf Supporter -->
-    <button class="tool-btn locked" type="button" disabled aria-disabled="true" title="Dieser Platz wartet noch auf einen Supporter">
-      <span class="seed" aria-hidden="true">🌱</span>
+    <!-- 02 / AKTIV -->
+    <a class="tool-btn active" href="https://infotonbc-news.github.io/infotonbc2/ChecklisteAlgo.html" target="_blank" rel="noopener" aria-label="Algo Check List öffnen – in neuem Tab">
+      <span class="list-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0a1612" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11"/><path d="M9 12h11"/><path d="M9 19h11"/><path d="M4 5l1 1 2-2"/><path d="M4 12l1 1 2-2"/><path d="M4 19l1 1 2-2"/></svg>
+      </span>
       <span style="flex:1;min-width:0">
         <span class="num">FUNKTION 02</span>
-        <span class="t-title">Noch ein Samen …</span>
-        <span class="t-desc">Wartet auf Wasser, Liebe &amp; einen Supporter.</span>
+        <span class="t-title">Algo Check List <span class="badge-new">NEU</span></span>
+        <span class="t-desc">Abhaken, bevor der Algo dich checkt — Schritt für Schritt.</span>
       </span>
-      <span class="arrow" aria-hidden="true">🔒</span>
-    </button>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
 
     <!-- 03 / LEER -->
     <button class="tool-btn locked" type="button" disabled aria-disabled="true" title="Dieser Platz wartet noch auf einen Supporter">
@@ -188,8 +192,9 @@ svg{display:block;width:100%;height:auto}
     </button>
 
   </div>
-  <p class="tools-joke">Aktueller Stand: <b>1 von 4 Buttons bepflanzt.</b><br>Die anderen 3 sind noch Samen — sie keimen erst, wenn Supporter sie gießen. 💧<br>Also: Eimer schnappen, Supporter werden, Beet befüllen!</p>
-  <p class="tools-count">FollowerCheck öffnet in einem neuen Tab.</p>
+  <p class="tools-joke">Aktueller Stand: <b>2 von 4 Buttons bepflanzt.</b><br>Die anderen 2 sind noch Samen — sie keimen erst, wenn Supporter sie gießen. 💧<br>Also: Eimer schnappen, Supporter werden, Beet befüllen!</p>
+  <p class="tools-count">Beide Tools öffnen in einem neuen Tab.</p>
 </section>
 </body>
 </html>
+
