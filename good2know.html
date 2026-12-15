@@ -40,6 +40,29 @@ svg{display:block;width:100%;height:auto}
 @keyframes drop{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(80px)}}
 .tag{transition:opacity .3s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Tools / Funktionen */
+.tools{max-width:520px;margin:26px auto 0;text-align:left}
+.tools h2{font:400 clamp(1.15rem,4vw,1.35rem)/1.3 var(--serif);color:var(--mint);text-align:center;margin-bottom:6px}
+.tools-sub{color:var(--sage);text-align:center;max-width:42ch;margin:0 auto 14px;font-size:.95rem}
+.tool-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:480px){.tool-grid{grid-template-columns:1fr 1fr}}
+.tool-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:14px 14px;border-radius:18px;text-decoration:none;text-align:left;transition:.25s}
+.tool-btn .num{font-size:.72rem;letter-spacing:1.5px;color:var(--sage);display:block;margin-bottom:2px}
+.tool-btn .t-title{font-weight:700;color:#fff;font-size:1.02rem;line-height:1.2;display:block}
+.tool-btn .t-desc{font-size:.84rem;color:var(--sage);line-height:1.35;display:block;margin-top:2px}
+.tool-btn.active{background:linear-gradient(135deg,rgba(199,125,255,.32),rgba(212,175,55,.28));border:1px solid rgba(212,175,55,.7);box-shadow:0 0 22px rgba(199,125,255,.18)}
+.tool-btn.active:hover{transform:translateY(-2px);box-shadow:0 0 28px rgba(199,125,255,.38)}
+.insta-badge{flex:0 0 46px;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#F58529,#DD2A7B 48%,#8134AF);box-shadow:0 4px 14px rgba(221,42,123,.35)}
+.insta-badge svg{width:26px;height:26px}
+.tool-btn .arrow{margin-left:auto;font-size:1.15rem;color:var(--mint);flex:0 0 auto}
+.badge-new{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:var(--mint);color:#0a1612;font-size:.68rem;font-weight:800;letter-spacing:.6px;vertical-align:middle}
+.tool-btn.locked{background:rgba(255,255,255,.03);border:1px dashed rgba(185,204,192,.45);color:var(--sage);cursor:not-allowed}
+.tool-btn.locked .t-title{color:var(--sage)}
+.tool-btn.locked .seed{flex:0 0 46px;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(196,245,224,.08);border:1px dashed rgba(196,245,224,.35);font-size:1.35rem}
+.tools-joke{margin:14px auto 0;max-width:44ch;text-align:center;color:var(--mint);font-style:italic;font-size:.95rem;line-height:1.5}
+.tools-joke b{color:var(--gold);font-style:normal}
+.tools-count{text-align:center;color:var(--sage);font-size:.82rem;margin-top:8px}
 </style>
 </head>
 <body>
@@ -112,5 +135,61 @@ svg{display:block;width:100%;height:auto}
 <p class="hint">Beschleunige den Aufbau – gieß das Beet des Wissens mit einem Klick auf den Eimer.</p>
 <a class="cta" href="https://gofund.me/f9c8b8060" target="_blank" rel="noopener"><span aria-hidden="true">🪣</span> Beet gießen &amp; Aufbau beschleunigen</a>
 <p class="small">Öffnet unsere Kampagne auf GoFundMe in einem neuen Tab.</p>
+
+<section class="tools" aria-label="Good2Know Funktionen">
+  <h2>🧰 Good2Know Tools</h2>
+  <p class="tools-sub">Klein anfangen, groß wachsen — hier keimen nach und nach unsere Funktionen.</p>
+  <div class="tool-grid">
+
+    <!-- 01 / AKTIV -->
+    <a class="tool-btn active" href="https://infotonbc-news.github.io/infotonbc2/G2KInstaFollow.html" target="_blank" rel="noopener" aria-label="FollowerCheck öffnen – in neuem Tab">
+      <span class="insta-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="white" stroke="none"/></svg>
+      </span>
+      <span style="flex:1;min-width:0">
+        <span class="num">FUNKTION 01</span>
+        <span class="t-title">FollowerCheck <span class="badge-new">NEU</span></span>
+        <span class="t-desc">Wer folgt dir noch — und wer heimlich nicht mehr?</span>
+      </span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+
+    <!-- 02 / LEER – wartet auf Supporter -->
+    <button class="tool-btn locked" type="button" disabled aria-disabled="true" title="Dieser Platz wartet noch auf einen Supporter">
+      <span class="seed" aria-hidden="true">🌱</span>
+      <span style="flex:1;min-width:0">
+        <span class="num">FUNKTION 02</span>
+        <span class="t-title">Noch ein Samen …</span>
+        <span class="t-desc">Wartet auf Wasser, Liebe &amp; einen Supporter.</span>
+      </span>
+      <span class="arrow" aria-hidden="true">🔒</span>
+    </button>
+
+    <!-- 03 / LEER -->
+    <button class="tool-btn locked" type="button" disabled aria-disabled="true" title="Dieser Platz wartet noch auf einen Supporter">
+      <span class="seed" aria-hidden="true">🌱</span>
+      <span style="flex:1;min-width:0">
+        <span class="num">FUNKTION 03</span>
+        <span class="t-title">Hier könnte dein Tool stehen</span>
+        <span class="t-desc">Noch im Beet — keimt erst mit Support.</span>
+      </span>
+      <span class="arrow" aria-hidden="true">🔒</span>
+    </button>
+
+    <!-- 04 / LEER -->
+    <button class="tool-btn locked" type="button" disabled aria-disabled="true" title="Dieser Platz wartet noch auf einen Supporter">
+      <span class="seed" aria-hidden="true">🪴</span>
+      <span style="flex:1;min-width:0">
+        <span class="num">FUNKTION 04</span>
+        <span class="t-title">Platz reserviert</span>
+        <span class="t-desc">Supporter gesucht — sonst bleibt’s ein leerer Topf.</span>
+      </span>
+      <span class="arrow" aria-hidden="true">🔒</span>
+    </button>
+
+  </div>
+  <p class="tools-joke">Aktueller Stand: <b>1 von 4 Buttons bepflanzt.</b><br>Die anderen 3 sind noch Samen — sie keimen erst, wenn Supporter sie gießen. 💧<br>Also: Eimer schnappen, Supporter werden, Beet befüllen!</p>
+  <p class="tools-count">FollowerCheck öffnet in einem neuen Tab.</p>
+</section>
 </body>
 </html>
