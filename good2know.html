@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Good2Know | NaturalBornChillaz</title>
+<style>
+:root{--bg:#0C0A09;--sage:#B9CCC0;--mint:#C4F5E0;--purple:#C77DFF;--gold:#D4AF37;--smoke:#F8FAF9;--serif:"Marcellus",Georgia,serif;--sans:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:transparent;color:var(--smoke);font:17px/1.6 var(--sans);padding:6px 4px 28px;text-align:center}
+h1{font:400 clamp(1.5rem,5vw,2rem)/1.2 var(--serif);color:var(--mint);margin-bottom:4px}
+.sub{color:var(--sage);margin:0 auto 14px;max-width:44ch}
+.scene{max-width:520px;margin:0 auto;border-radius:20px;border:1px solid rgba(212,175,55,.35);background:radial-gradient(ellipse at 75% 10%,rgba(212,175,55,.22),transparent 45%),linear-gradient(#0d2a1f,#0a1612 75%);box-shadow:0 0 40px rgba(196,245,224,.1);overflow:hidden}
+svg{display:block;width:100%;height:auto}
+.hint{margin:16px auto 0;max-width:44ch;color:var(--mint);font-style:italic}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:14px;min-height:48px;padding:12px 24px;border-radius:24px;background:linear-gradient(135deg,rgba(199,125,255,.3),rgba(212,175,55,.28));border:1px solid rgba(212,175,55,.65);color:#fff;text-decoration:none;font-weight:500;letter-spacing:.4px;transition:.25s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 0 26px rgba(199,125,255,.35)}
+.small{margin-top:10px;font-size:.82rem;color:var(--sage);opacity:.85}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+/* Wachstum */
+.sprout{transform-box:fill-box;transform-origin:50% 100%;animation:grow 5s ease-in-out infinite alternate}
+.s2{animation-delay:.6s}.s3{animation-delay:1.2s}.s4{animation-delay:1.8s}.s5{animation-delay:2.4s}
+@keyframes grow{from{transform:scale(.86)}to{transform:scale(1)}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.glow{animation:pulse 3s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.35}to{opacity:.9}}
+.star{animation:pulse 2.4s ease-in-out infinite alternate}
+
+/* Eimer */
+.bucket-link{cursor:pointer}
+.bucket{transform-box:view-box;transform-origin:318px 68px;transition:transform .45s cubic-bezier(.3,1.4,.5,1);animation:wiggle 3s ease-in-out infinite}
+@keyframes wiggle{0%,80%,100%{transform:rotate(0)}88%{transform:rotate(-5deg)}94%{transform:rotate(4deg)}}
+.bucket-link:hover .bucket,.bucket-link:focus-visible .bucket{animation:none;transform:rotate(-32deg)}
+.drops circle{opacity:0}
+.bucket-link:hover .drops circle,.bucket-link:focus-visible .drops circle{animation:drop 1s linear infinite}
+.drops circle:nth-child(2){animation-delay:.25s!important}.drops circle:nth-child(3){animation-delay:.5s!important}.drops circle:nth-child(4){animation-delay:.75s!important}
+@keyframes drop{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(80px)}}
+.tag{transition:opacity .3s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<h1>📖 Good2Know</h1>
+<p class="sub">Die Samen sind gepflanzt – das Beet des Wissens wächst.</p>
+
+<div class="scene">
+<svg viewBox="0 0 400 300" role="img" aria-labelledby="gt gd" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <title id="gt">Beet des Wissens</title>
+  <desc id="gd">Ein Beet mit gepflanzten Samen und kleinen Trieben. Ein goldener Eimer zum Gießen führt zur GoFundMe-Kampagne.</desc>
+  <defs>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3322"/><stop offset="1" stop-color="#2a1b11"/></linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4F5E0"/><stop offset="1" stop-color="#3fae6f"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d47a"/><stop offset="1" stop-color="#b8901f"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5f38"/><stop offset="1" stop-color="#5e3d22"/></linearGradient>
+    <radialGradient id="sun"><stop offset="0" stop-color="#D4AF37" stop-opacity=".9"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/></radialGradient>
+    <g id="leafL"><path d="M0 0C-14 -4 -22 -14 -24 -26C-10 -24 -2 -14 0 0Z" fill="url(#leaf)"/></g>
+    <g id="leafR"><path d="M0 0C14 -4 22 -14 24 -26C10 -24 2 -14 0 0Z" fill="url(#leaf)"/></g>
+  </defs>
+
+  <!-- Himmel: Sonne + Sterne -->
+  <circle class="glow" cx="70" cy="52" r="46" fill="url(#sun)"/>
+  <circle cx="70" cy="52" r="14" fill="#f1d47a"/>
+  <g fill="#C4F5E0"><circle class="star" cx="150" cy="36" r="1.6"/><circle class="star" cx="205" cy="70" r="1.2" style="animation-delay:.7s"/><circle class="star" cx="260" cy="30" r="1.5" style="animation-delay:1.3s"/><circle class="star" cx="120" cy="86" r="1.1" style="animation-delay:.3s"/></g>
+
+  <!-- Beet -->
+  <path d="M26 238 L40 168 Q200 150 360 168 L374 238 Q200 262 26 238Z" fill="url(#soil)" stroke="#6b4a2f" stroke-width="2"/>
+  <path d="M26 238 Q200 262 374 238 L370 256 Q200 282 30 256Z" fill="url(#wood)"/>
+  <!-- Erdkrümel -->
+  <g fill="#6b4a2f" opacity=".7"><circle cx="70" cy="212" r="2"/><circle cx="130" cy="226" r="2.4"/><circle cx="230" cy="228" r="2"/><circle cx="300" cy="214" r="2.2"/><circle cx="180" cy="190" r="1.8"/><circle cx="108" cy="188" r="1.6"/></g>
+
+  <!-- gepflanzte Samen -->
+  <g fill="#C4F5E0" stroke="#D4AF37" stroke-width="1">
+    <ellipse cx="68" cy="204" rx="4" ry="2.6"/><ellipse cx="338" cy="200" rx="4" ry="2.6"/><ellipse cx="156" cy="230" rx="4" ry="2.6"/><ellipse cx="262" cy="232" rx="4" ry="2.6"/>
+  </g>
+
+  <!-- Triebe, unterschiedlich weit -->
+  <g class="sprout s1"><g transform="translate(96 206)"><path d="M0 0 L0 -16" stroke="#3fae6f" stroke-width="3" stroke-linecap="round"/><use href="#leafL" transform="translate(0 -14) scale(.5)"/><use href="#leafR" transform="translate(0 -14) scale(.5)"/></g></g>
+  <g class="sprout s2"><g transform="translate(132 196)"><path d="M0 0 L0 -34" stroke="#3fae6f" stroke-width="3.4" stroke-linecap="round"/><use href="#leafL" transform="translate(0 -22) scale(.8)"/><use href="#leafR" transform="translate(0 -32) scale(.8)"/></g></g>
+  <g class="sprout s3"><g transform="translate(200 214)"><path d="M0 0 L0 -64" stroke="#3fae6f" stroke-width="4" stroke-linecap="round"/><use href="#leafL" transform="translate(0 -26) scale(1.1)"/><use href="#leafR" transform="translate(0 -42) scale(1.1)"/><use href="#leafL" transform="translate(0 -58) scale(.9)"/><use href="#leafR" transform="translate(0 -62) scale(.9)"/><circle cx="0" cy="-70" r="4" fill="#D4AF37"/></g></g>
+  <g class="sprout s4"><g transform="translate(246 202)"><path d="M0 0 L0 -42" stroke="#3fae6f" stroke-width="3.6" stroke-linecap="round"/><use href="#leafL" transform="translate(0 -24) scale(.9)"/><use href="#leafR" transform="translate(0 -38) scale(.9)"/></g></g>
+  <g class="sprout s5"><g transform="translate(300 208)"><path d="M0 0 L0 -22" stroke="#3fae6f" stroke-width="3" stroke-linecap="round"/><use href="#leafL" transform="translate(0 -18) scale(.6)"/><use href="#leafR" transform="translate(0 -18) scale(.6)"/></g></g>
+
+  <!-- Schild -->
+  <g transform="translate(50 150)">
+    <rect x="-2" y="0" width="4" height="44" fill="url(#wood)" transform="translate(30 0)"/>
+    <rect x="-6" y="-4" width="72" height="26" rx="4" fill="url(#wood)" stroke="#D4AF37" stroke-width="1"/>
+    <text x="30" y="8" text-anchor="middle" font-family="Georgia,serif" font-size="8.5" fill="#F8FAF9">Beet des</text>
+    <text x="30" y="18" text-anchor="middle" font-family="Georgia,serif" font-size="8.5" fill="#F8FAF9">Wissens</text>
+  </g>
+
+  <!-- Klickbarer Eimer -->
+  <a class="bucket-link" href="https://gofund.me/f9c8b8060" target="_blank" rel="noopener" aria-label="Beet gießen und den Aufbau beschleunigen – GoFundMe öffnen">
+    <rect x="262" y="20" width="120" height="100" fill="transparent"/>
+    <g class="drops" fill="#7fd6ff">
+      <circle cx="268" cy="104" r="3"/><circle cx="276" cy="100" r="2.6"/><circle cx="284" cy="106" r="3"/><circle cx="272" cy="96" r="2.4"/>
+    </g>
+    <g class="bucket">
+      <path d="M296 54 Q318 20 340 54" fill="none" stroke="#b8901f" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M292 56 L344 56 L338 104 Q318 112 298 104Z" fill="url(#gold)" stroke="#8f6d14" stroke-width="1.5"/>
+      <ellipse cx="318" cy="56" rx="26" ry="6" fill="#8f6d14"/>
+      <ellipse cx="318" cy="56" rx="22" ry="4" fill="#7fd6ff" opacity=".75"/>
+      <path d="M296 72 L340 72 M297 88 L339 88" stroke="#8f6d14" stroke-width="1.4" opacity=".6"/>
+      <text x="318" y="86" text-anchor="middle" font-size="16">💧</text>
+    </g>
+  </a>
+</svg>
+</div>
+
+<p class="hint">Beschleunige den Aufbau – gieß das Beet des Wissens mit einem Klick auf den Eimer.</p>
+<a class="cta" href="https://gofund.me/f9c8b8060" target="_blank" rel="noopener"><span aria-hidden="true">🪣</span> Beet gießen &amp; Aufbau beschleunigen</a>
+<p class="small">Öffnet unsere Kampagne auf GoFundMe in einem neuen Tab.</p>
+</body>
+</html>
